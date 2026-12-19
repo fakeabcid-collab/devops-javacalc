@@ -1,0 +1,20 @@
+name: java calculator
+on:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: checkout code
+        uses: actions/checkout@v6
+      - name: setup Jdk 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: compile java files
+        run: |
+          mkdir -p out
+          javac -d out src/*.java test/*.java
+      - name: calculator tests
+        run: java -ea -cp out Test_calculator
